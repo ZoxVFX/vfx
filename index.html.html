@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZOX – Creative VFX Artist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono&family=Monoton&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /*
+    ========================================================
+    ==  NEW & ENHANCED STYLES FOR "CORRUPTED DIGITAL REALITY"  ==
+    ========================================================
+    */
+    :root {
+      --main-red: #ff3131;
+      --accent-cyan: #00f0ff;
+      --dark-bg: #0a0004;
+      --light-text: #ffe3ff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Space Mono', monospace;
+      background: var(--dark-bg);
+      color: var(--light-text);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* PRELOADER STYLES */
+    #preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--dark-bg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 9999;
+      opacity: 1;
+      transition: opacity 1.5s ease-in-out;
+    }
+
+    #preloader.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .preloader-text-container {
+      position: relative;
+      font-family: 'Monoton', cursive;
+      font-size: 8rem;
+      color: var(--main-red);
+      letter-spacing: 0.5rem;
+      text-shadow: 0 0 20px var(--main-red), 0 0 40px #ff0000;
+    }
+
+    .preloader-text-container span {
+      opacity: 0;
+      transform: scale(0);
+      animation-fill-mode: forwards;
+      display: inline-block;
+      transition: transform 0.5s ease-in-out;
+    }
+    
+    .preloader-text-container span:nth-child(1) {
+        animation: chaotic-spin 1.5s forwards, final-snap 0.5s forwards 1.6s;
+    }
+    .preloader-text-container span:nth-child(2) {
+        animation: chaotic-spin 1.5s forwards 0.2s, final-snap 0.5s forwards 1.8s;
+    }
+    .preloader-text-container span:nth-child(3) {
+        animation: chaotic-spin 1.5s forwards 0.4s, final-snap 0.5s forwards 2s;
+    }
+
+    @keyframes chaotic-spin {
+      0% {
+        opacity: 0;
+        transform: scale(0.5) translateY(100px) rotate(0deg);
+      }
+      25% {
+        opacity: 1;
+        transform: scale(1.5) translateY(-50px) rotate(180deg);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(0.8) translateY(50px) rotate(360deg);
+      }
+      75% {
+        opacity: 1;
+        transform: scale(1.2) translateY(-20px) rotate(540deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0) rotate(720deg);
+      }
+    }
+
+    @keyframes final-snap {
+      0% {
+        transform: scale(1) translateY(0) rotate(720deg);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1) translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+    }
+
+    /* ENHANCED: Glitch and Scanlines Overlay */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    body.loaded::before,
+    body.loaded::after {
+      opacity: 1;
+    }
+
+    body::before {
+      background: url('https://media.tenor.com/Bk-FgJeWl04AAAAC/glitch.gif') center/cover no-repeat;
+      opacity: 0.04;
+      animation: flickerOverlay 8s infinite;
+    }
+
+    body::after {
+      background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.02) 1px, transparent 1px, transparent 2px);
+      opacity: 0.8;
+    }
+
+    @keyframes flickerOverlay {
+      0%, 100% {
+        opacity: 0.04;
+      }
+      50% {
+        opacity: 0.06;
+      }
+    }
+
+    /* HEADER & NAVIGATION */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(0, 0, 0, 0.9);
+      border-bottom: 2px solid var(--main-red);
+      position: fixed;
+      width: 100%;
+      z-index: 100;
+      backdrop-filter: blur(5px);
+      box-shadow: 0 0 20px rgba(255, 49, 49, 0.4);
+    }
+
+    .logo {
+      font-size: 3rem;
+      font-family: 'Monoton', cursive;
+      color: var(--main-red);
+      text-shadow: 0 0 15px var(--main-red), 0 0 40px #ff0000;
+      animation: flickerLogo 2.5s infinite alternate;
+      text-transform: uppercase;
+      letter-spacing: 0.2rem;
+    }
+
+    @keyframes flickerLogo {
+      0%, 19.9% {
+        opacity: 1;
+        text-shadow: 0 0 15px var(--main-red);
+      }
+      20% {
+        opacity: 0.3;
+        text-shadow: 0 0 5px var(--main-red);
+      }
+      20.1%, 23.9% {
+        opacity: 1;
+        text-shadow: 0 0 15px var(--main-red);
+      }
+      24% {
+        opacity: 0.5;
+        text-shadow: none;
+      }
+      24.1%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 15px var(--main-red);
+      }
+    }
+
+    nav a {
+      margin-left: 2rem;
+      text-decoration: none;
+      color: var(--light-text);
+      font-size: 1rem;
+      transition: all 0.3s ease-in-out;
+      text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+    }
+
+    nav a:hover {
+      color: var(--accent-cyan);
+      text-shadow: 0 0 15px var(--accent-cyan), 0 0 30px var(--accent-cyan);
+      transform: translateY(-3px) scale(1.1);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      background-image: url('https://images.unsplash.com/photo-1581092918320-5c2565f59f17?auto=format&fit=crop&w=1950&q=80');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out 3s; /* Delay transition to fade in after preloader */
+    }
+
+    body.loaded .hero {
+      opacity: 1;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 7.5rem;
+      font-family: 'Monoton', cursive;
+      color: var(--main-red);
+      z-index: 2;
+      text-shadow: 0 0 40px var(--main-red), 0 0 80px #ff0000;
+      animation: glitchTitle 1s infinite;
+      letter-spacing: 0.5rem;
+    }
+
+    @keyframes glitchTitle {
+      0% {
+        transform: translate(0);
+        text-shadow: 0 0 40px var(--main-red);
+      }
+      20% {
+        transform: translate(-3px, 3px);
+        text-shadow: 0 0 30px var(--main-red), 0 0 60px #ff0000;
+      }
+      40% {
+        transform: translate(3px, -3px);
+        text-shadow: 0 0 50px var(--main-red), 0 0 100px #ff0000;
+      }
+      60% {
+        transform: translate(-3px, 6px);
+        text-shadow: 0 0 45px var(--main-red), 0 0 90px #ff0000;
+      }
+      80% {
+        transform: translate(3px, -6px);
+        text-shadow: 0 0 55px var(--main-red), 0 0 110px #ff0000;
+      }
+      100% {
+        transform: translate(0);
+        text-shadow: 0 0 40px var(--main-red);
+      }
+    }
+
+    .hero p {
+      font-size: 2rem;
+      z-index: 2;
+      color: var(--light-text);
+      margin-top: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2rem;
+      text-shadow: 0 0 10px var(--light-text);
+    }
+
+    .btn {
+      margin-top: 2rem;
+      padding: 1.2rem 2.5rem;
+      background: var(--main-red);
+      color: #fff;
+      font-size: 1.2rem;
+      border: 2px solid transparent;
+      border-image: linear-gradient(to right, var(--main-red) 0%, var(--accent-cyan) 100%);
+      border-image-slice: 1;
+      border-radius: 50px;
+      box-shadow: 0 0 30px var(--main-red), 0 0 70px #ff0000;
+      transition: all 0.4s ease-in-out;
+      text-decoration: none;
+      font-family: 'Space Mono', monospace;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    .btn:hover {
+      transform: scale(1.1) rotateX(10deg);
+      background: transparent;
+      color: var(--accent-cyan);
+      box-shadow: 0 0 30px var(--accent-cyan), 0 0 70px #00f0ff;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 6rem 5% 3rem;
+      position: relative;
+    }
+
+    .section-title {
+      font-size: 3rem;
+      color: var(--light-text);
+      text-shadow: 0 0 20px var(--main-red);
+      margin-bottom: 2rem;
+      font-family: 'Monoton', cursive;
+      text-transform: uppercase;
+      border-left: 5px solid var(--main-red);
+      padding-left: 1rem;
+      letter-spacing: 0.1rem;
+    }
+
+    #about {
+      transform: skewY(-2deg);
+      margin-top: -3rem;
+      background: rgba(0, 0, 0, 0.7);
+      padding-top: 8rem;
+    }
+
+    #about p {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      text-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+    }
+
+    /* WORK SECTION */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 3rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    iframe {
+      width: 100%;
+      height: 300px;
+      border: none;
+      border-radius: 10px;
+      box-shadow: 0 0 10px var(--accent-cyan), 0 0 30px rgba(0, 240, 255, 0.5);
+      transition: all 0.4s ease-in-out;
+    }
+
+    iframe:hover {
+      transform: scale(1.05) rotateZ(2deg);
+      box-shadow: 0 0 20px var(--main-red), 0 0 60px rgba(255, 49, 49, 0.8);
+      filter: brightness(1.2);
+    }
+
+    /* CONTACT SECTION - TERMINAL STYLE */
+    #contact {
+      text-align: center;
+      background: rgba(0, 0, 0, 0.8);
+      padding: 5rem 2rem;
+    }
+
+    #contact p,
+    #contact a {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.2rem;
+      color: var(--light-text);
+      text-decoration: none;
+      transition: all 0.3s ease-in-out;
+    }
+
+    #contact p:first-of-type::before {
+      content: "> ";
+      color: var(--accent-cyan);
+      animation: cursorBlink 1.2s infinite steps(2, start);
+    }
+
+    @keyframes cursorBlink {
+      0%, 100% {
+        color: var(--accent-cyan);
+      }
+      50% {
+        color: transparent;
+      }
+    }
+
+    .social-icons a {
+      margin: 0 18px;
+      font-size: 2.5rem;
+      color: var(--light-text);
+      transition: all 0.4s ease-in-out;
+      text-shadow: 0 0 5px var(--light-text);
+    }
+
+    .social-icons a:hover {
+      color: var(--accent-cyan);
+      text-shadow: 0 0 15px var(--accent-cyan), 0 0 30px var(--accent-cyan);
+      transform: translateY(-5px) scale(1.2);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: var(--dark-bg);
+      color: #888;
+      border-top: 1px dashed var(--main-red);
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="preloader">
+    <div class="preloader-text-container">
+        <span>Z</span><span>O</span><span>X</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="logo">ZOX</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#work">My Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>ZOX</h1>
+    <p>CREATIVE VFX ARTIST</p>
+    <a href="#work" class="btn">See My Work</a>
+  </section>
+
+  <section id="about">
+    <h2 class="section-title">About Me</h2>
+    <p>I’m ZOX, a Creative VFX Compositor & Motion Graphics Artist. I create explosive cinematic visuals that merge the surreal with the digital world. My work is intense, bold, and full of kinetic energy—designed to blow minds.</p>
+  </section>
+
+  <section id="work">
+    <h2 class="section-title">My Work</h2>
+    <div class="video-grid">
+      <iframe src="https://player.vimeo.com/video/1106956951" allowfullscreen></iframe>
+      <iframe src="https://player.vimeo.com/video/997350356" allowfullscreen></iframe>
+      <iframe src="https://player.vimeo.com/video/1106957314" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="section-title">Contact Me</h2>
+    <p>Email: <a href="mailto:zox.vfx@gmail.com">zox.vfx@gmail.com</a></p>
+    <p>Phone: <a href="tel:+201120087093">01120087093</a></p>
+    <div class="social-icons">
+      <a href="https://www.facebook.com/ZayedMagdy0/"><i class="fab fa-facebook"></i></a>
+      <a href="https://www.instagram.com/zayedmagdy_"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.behance.net/ZayedMagdy_"><i class="fab fa-behance"></i></a>
+      <a href="https://vimeo.com/zoxvfx"><i class="fab fa-vimeo"></i></a>
+      <a href="https://www.tiktok.com/@zayed_magdy"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 ZOX. All rights reserved.</p>
+  </footer>
+
+  <script>
+    window.addEventListener('load', () => {
+      const preloader = document.getElementById('preloader');
+      setTimeout(() => {
+        preloader.classList.add('hide');
+        document.body.classList.add('loaded');
+      }, 2500); // 2.5 seconds delay to allow the animation to play
+    });
+  </script>
+</body>
+</html>
